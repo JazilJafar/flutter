@@ -15,7 +15,8 @@ export async function GET(req) {
   u.searchParams.set('client_id', process.env.HCA_CLIENT_ID);
   u.searchParams.set('redirect_uri', `${appUrl(req)}/api/auth/callback`);
   u.searchParams.set('response_type', 'code');
-  u.searchParams.set('scope', 'openid profile email slack_id verification_status address');
+  // Community HCA apps may only use these scopes. If Hack Club HQ makes the app official, add "address" via HCA_SCOPES.
+  u.searchParams.set('scope', process.env.HCA_SCOPES || 'openid profile email name slack_id verification_status');
   u.searchParams.set('state', state);
   const res = NextResponse.redirect(u);
   res.cookies.set('hs_state', state, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: 600 });
