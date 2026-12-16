@@ -2,14 +2,14 @@
 import { useEffect, useState, useTransition } from 'react';
 import { finishOnboarding } from '@/app/actions';
 
-// Orpheus, the Hack Club dinosaur, walks new makers through how Homescreen works.
+// Homiee, the Homescreen dinosaur, walks new makers through how Homescreen works.
 export default function OrpheusTour({ name, since, open: startOpen }) {
   const [open, setOpen] = useState(startOpen);
   const [i, setI] = useState(0);
   const [, start] = useTransition();
 
   const steps = [
-    { t: `Hi${name ? ` ${name}` : ''}! I'm Orpheus 👋`, b: <>I&apos;m the Hack Club dinosaur. Welcome to <b>Homescreen</b>, where you make an app and publish it on Google Play. Let me show you how it works!</> },
+    { t: `Hi${name ? ` ${name}` : ''}! I'm Homiee 👋`, b: <>I&apos;m the Homescreen dinosaur. Welcome to <b>Homescreen</b>, where you make an app and publish it on Google Play. Let me show you how it works!</> },
     { t: 'Step 1: connect Hackatime ⏱️', b: <>Hackatime counts how long you code. Press <b>Connect Hackatime</b> on your dashboard. Only time since <b>{since}</b> counts, and you need at least <b>4 hours</b>.</> },
     { t: 'Step 2: build an app 📱', b: <>Make an app in <b>Flutter</b> or <b>React Native</b>. Never made one? My <a href="/guide">step-by-step guide</a> helps you build a todo app from zero.</> },
     { t: 'Step 3: get 5 testers 🧪', b: <>Ask <b>5 people</b> to try your app. Friends, family, classmates: anyone counts! Write down what each of them said, and fix what they found.</> },
@@ -45,7 +45,7 @@ export default function OrpheusTour({ name, since, open: startOpen }) {
     <div className="tour" role="dialog" aria-modal="true" aria-labelledby="tour-t">
       <div className="tourbox">
         <button className="tourskip" onClick={close}>Skip</button>
-        <img className="orph" src="/orpheus.webp" alt="Orpheus, the Hack Club dinosaur" width="630" height="640" />
+        <img className="orph" src="/orpheus.webp" alt="Homiee, the Homescreen dinosaur" width="630" height="640" />
         <div className="bubble" key={i}>
           <h2 id="tour-t">{steps[i].t}</h2>
           <p>{steps[i].b}</p>
@@ -66,5 +66,5 @@ export default function OrpheusTour({ name, since, open: startOpen }) {
 }
 
 export function ReplayTour() {
-  return <button className="linkbtn" onClick={() => dispatchEvent(new Event('orpheus-tour'))}>Watch Orpheus&apos;s tour again</button>;
+  return <button className="btn s sm" onClick={() => dispatchEvent(new Event('orpheus-tour'))}>🦕 Watch Homiee&apos;s tour again</button>;
 }

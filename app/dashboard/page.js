@@ -19,7 +19,7 @@ export default async function Dashboard() {
     <main className="page"><div className="wrap">
       <div className="spread">
         <h1>Hi{first ? `, ${first}` : ''}!</h1>
-        <form action="/api/auth/logout" method="post"><button className="btn s sm">Log out</button></form>
+        <div className="row"><ReplayTour /><form action="/api/auth/logout" method="post"><button className="btn s sm">Log out</button></form></div>
       </div>
       {!user.ysws_eligible && (
         <div className="note">Your Hack Club account isn&apos;t verified yet. You can start building now, but you&apos;ll need to <a href="https://auth.hackclub.com">verify your identity</a> before you submit.</div>
@@ -56,14 +56,6 @@ export default async function Dashboard() {
       )}
 
       <OrpheusTour name={first} since={trackingStartLabel()} open={!user.onboarded_at} />
-      <div className="spread"><h2>Steps</h2><ReplayTour /></div>
-      <ol>
-        <li>Set up <a href="https://hackatime.hackclub.com">Hackatime</a> in your editor and connect it here, so your hours count (from {trackingStartLabel()}).</li>
-        <li>Build an app in Flutter or React Native for at least 4 hours.</li>
-        <li>Get 5 people to try it and write down what they said.</li>
-        <li>Submit it here. Once it&apos;s approved, get the $25 Google Play fee grant from the <a href="/shop">shop</a> and publish.</li>
-        <li>Add your Play Store link. More downloads unlock more prizes.</li>
-      </ol>
 
       <div className="spread"><h2>Recent orders</h2><a href="/shop">Shop</a></div>
       {orders.length === 0 ? <p className="muted">Nothing yet.</p> : (
