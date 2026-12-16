@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Homescreen</title>
-<meta name="claude:search" content="Landing page for Homescreen, a Hack Club You Ship We Ship program: make an app and publish it, in Flutter or React Native and get your Google Play developer fee covered, with stickers, a t-shirt and a mystery prize at download milestones. Clean white page with a big title, short steps, prize numbers and a navy join section.">
+<link rel="icon" href="logo-icon.png">
+<meta name="claude:search" content="Landing page for Homescreen, a Hack Club You Ship We Ship program: make an app and publish it, in Flutter or React Native and get your Google Play developer fee covered, with stickers, a t-shirt and a mystery prize at download milestones. Clean white page with a thin light-blue line-drawn butterfly logo, short steps, prize numbers and a navy join section.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -26,7 +27,7 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid light-dark(#e3f2fc,#24346b)}
 nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px)}
 .logo{display:flex;align-items:center;gap:8px;font:700 26px "Space Grotesk",sans-serif;text-decoration:none;color:light-dark(#14213d,#fff)}
-.logo{color:var(--ink)!important;letter-spacing:-.02em}
+.logo img{height:50px;width:auto;display:block}
 nav .links{margin-left:auto;display:flex;gap:4px}
 nav .links a{text-decoration:none;font-weight:700;padding:8px 12px;border-radius:10px;color:var(--ink)}
 nav .links a.cta{background:#3bb8ff;color:#14213d}
@@ -76,15 +77,14 @@ footer a{color:#fff;text-decoration:none;border-bottom:2px solid #3bb8ff}
 </defs></svg>
 
 <nav aria-label="Main"><div class="wrap">
- <a class="logo" href="#top">Homescreen</a>
+ <a class="logo" href="#top"><img src="logo-wordmark.png" alt="Homescreen" width="600" height="279"></a>
  <div class="links"><a href="#how">How it works</a><a href="#prizes">Prizes</a><a class="cta" href="#join">Join</a></div>
 </div></nav>
 
 <header class="hero band" id="top">
  <div class="wrap">
   <div>
-   <h1>Homescreen</h1>
-   <p class="tag">Make an app. Publish it.</p>
+   <h1><img class="big" src="logo-full.png" alt="Homescreen: Make an app. Publish it." width="1300" height="634"></h1>
    <div class="btns"><a class="btn p" href="#join">Start building</a><a class="btn s" href="#how">How it works</a></div>
    <br><span class="ysws">a Hack Club YSWS</span>
   </div>
