@@ -13,7 +13,6 @@ export default async function Dashboard() {
   const sql = await db();
   const projects = await sql`select * from projects where user_id=${user.id} order by updated_at desc`;
   const w = await wallet(user.id);
-  const orders = await sql`select o.*, i.name from orders o join items i on i.id=o.item_id where o.user_id=${user.id} order by o.created_at desc limit 5`;
   const first = (user.name || '').split(' ')[0];
 
   const fw = (f) => (f === 'react-native' ? 'React Native' : 'Flutter');
@@ -37,7 +36,7 @@ export default async function Dashboard() {
         )}
 
         <section className="sec">
-          <div className="sechead"><h2>Your apps</h2><form action={createProject}><button className="btn p sm">New project</button></form></div>
+          <div className="sechead"><h2>Your apps</h2><div className="row"><a className="btn s sm" href="/shop">Shop and orders</a><form action={createProject}><button className="btn p sm">New project</button></form></div></div>
           {projects.length === 0 ? (
             <p className="empty">Nothing here yet. New to making apps? Start with the <a href="/guide">todo app guide</a>, then come back and add your project.</p>
           ) : (
@@ -57,18 +56,6 @@ export default async function Dashboard() {
           )}
         </section>
 
-        <section className="sec">
-          <div className="sechead"><h2>Recent orders</h2><a href="/shop">Go to the shop</a></div>
-          {orders.length === 0 ? <p className="empty muted">No orders yet.</p> : (
-            <ul className="rows">{orders.map((o) => (
-              <li key={o.id}><div className="rowl">
-                <span className="rname" style={{ fontSize: 19 }}>{o.name}</span>
-                <Status s={o.status} />
-                <span className="rmeta">{new Date(o.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}{o.admin_notes && `. ${o.admin_notes}`}</span>
-              </div></li>
-            ))}</ul>
-          )}
-        </section>
         <OrpheusTour name={first} since={trackingStartLabel()} open={!user.onboarded_at} />
       </div></main>
     </>
