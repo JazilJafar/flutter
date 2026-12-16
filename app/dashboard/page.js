@@ -1,6 +1,7 @@
 import { requireUser } from '@/lib/auth';
 import { db, wallet } from '@/lib/db';
-import { hours, isConnected } from '@/lib/hackatime';
+import { hours, isConnected, trackingStartLabel } from '@/lib/hackatime';
+import OrpheusTour, { ReplayTour } from '@/components/OrpheusTour';
 import { createProject, disconnectHackatime } from '@/app/actions';
 
 export const dynamic = 'force-dynamic';
@@ -54,9 +55,10 @@ export default async function Dashboard() {
         </div>
       )}
 
-      <h2>Steps</h2>
+      <OrpheusTour name={first} since={trackingStartLabel()} open={!user.onboarded_at} />
+      <div className="spread"><h2>Steps</h2><ReplayTour /></div>
       <ol>
-        <li>Set up <a href="https://hackatime.hackclub.com">Hackatime</a> in your editor so your hours count.</li>
+        <li>Set up <a href="https://hackatime.hackclub.com">Hackatime</a> in your editor and connect it here, so your hours count (from {trackingStartLabel()}).</li>
         <li>Build an app in Flutter or React Native for at least 4 hours.</li>
         <li>Get 5 people to try it and write down what they said.</li>
         <li>Submit it here. Once it&apos;s approved, get the $25 Google Play fee grant from the <a href="/shop">shop</a> and publish.</li>

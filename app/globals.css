@@ -173,3 +173,23 @@ nav .links button{font:700 17px "Space Grotesk",sans-serif;background:none;borde
 .htrow:has(input:checked){box-shadow:inset 0 0 0 2px #3bb8ff}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 details summary{cursor:pointer}
+
+/* ---------- Orpheus tour ---------- */
+.tour{position:fixed;inset:0;z-index:50;background:#14213d99;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;animation:tfade .25s ease}
+.tourbox{position:relative;display:grid;grid-template-columns:220px minmax(0,1fr);align-items:end;gap:10px;width:min(780px,100%)}
+.orph{width:220px;height:auto;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 10px 18px #0003)}
+.bubble{position:relative;background:var(--paper);color:var(--ink);border-radius:24px;padding:26px 28px 22px;margin-bottom:90px;box-shadow:0 20px 50px #0004;animation:pop .3s ease}
+.bubble:before{content:"";position:absolute;left:-14px;bottom:36px;border:16px solid transparent;border-right-color:var(--paper);border-left:0}
+.bubble h2{font-size:clamp(24px,3vw,30px);margin:0 0 10px}
+.bubble p{margin:0;font-size:18px}
+.bubble a{color:light-dark(#0a6fb0,#7fd0ff)}
+.tourskip{position:absolute;top:-44px;right:0;background:none;border:0;color:#fff;font:700 16px "Space Grotesk",sans-serif;cursor:pointer;text-decoration:underline}
+.dots{display:flex;gap:6px}
+.dots button{width:10px;height:10px;border-radius:99px;border:0;padding:0;background:light-dark(#cfe6f7,#2b3f7a);cursor:pointer}
+.dots button.on{background:#3bb8ff;width:24px}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes tfade{from{opacity:0}}
+@media(max-width:640px){.tourbox{grid-template-columns:1fr;justify-items:center}.orph{width:130px}.bubble{margin-bottom:0}
+ .bubble:before{left:50%;top:-14px;bottom:auto;transform:translateX(-50%);border:16px solid transparent;border-bottom-color:var(--paper);border-top:0}}
+@media(prefers-reduced-motion:reduce){.orph,.bubble,.tour{animation:none}}

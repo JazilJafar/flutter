@@ -189,6 +189,11 @@ export async function saveItem(fd) {
   back('/admin/items', 'Item saved.', 'ok');
 }
 
+export async function finishOnboarding() {
+  const user = await requireUser();
+  await q`update users set onboarded_at=now() where id=${user.id} and onboarded_at is null`;
+}
+
 export async function disconnectHackatime() {
   const user = await requireUser();
   await q`update users set hackatime_token=null, hackatime_user_id=null where id=${user.id}`;
