@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { requireAdmin } from '@/lib/auth';
+import { toId } from '@/lib/secure';
 import { db } from '@/lib/db';
 import { hours } from '@/lib/hackatime';
 import { reviewProject, adminRefreshHours } from '@/app/actions';
@@ -17,7 +18,7 @@ export default async function Review({ params, searchParams }) {
   const sp = await searchParams;
   const sql = await db();
   const [p] = await sql`select p.*, u.name as uname, u.email, u.slack_id, u.ysws_eligible, u.verification_status, (u.hackatime_token is not null) as ht_connected
-    from projects p join users u on u.id=p.user_id where p.id=${+id || 0}`;
+    from projects p join users u on u.id=p.user_id where p.id=${toId(id)}`;
   if (!p) notFound();
   const h = hours(p.hackatime_seconds);
   return (

@@ -44,7 +44,7 @@ export default async function Items({ searchParams }) {
     <PageHead title="Shop items"><AdminTabs on="/admin/items" /></PageHead>
     <main className="page"><div className="wrap">
       <Flash sp={sp} />
-      <div style={{ borderTop: '2px solid var(--ink)' }}>{items.map((it) => <ItemForm key={it.id} it={it} />)}</div>
+      <div>{items.map((it) => <ItemForm key={it.id} it={it} />)}</div>
       <section className="sec"><div className="sechead"><h2>New item</h2></div>
       <ItemForm />
       </section>

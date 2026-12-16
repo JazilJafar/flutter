@@ -4,17 +4,18 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { db, q, wallet } from '@/lib/db';
 import { requireUser, requireAdmin } from '@/lib/auth';
+import { flashSig, toId } from '@/lib/secure';
 import { hackatimeSeconds, projectNames, fakeHackatime, TRACKING_START } from '@/lib/hackatime';
 
 const MIN_HOURS = 4;
 const TESTERS = 5;
 const s = (v, max = 2000) => String(v ?? '').trim().slice(0, max);
 const url = (v) => { const t = s(v, 500); if (!t) return ''; try { const u = new URL(t); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch { return ''; } };
-const back = (path, msg, kind = 'err') => redirect(`${path}${path.includes('?') ? '&' : '?'}${kind}=${encodeURIComponent(msg)}`);
+const back = (path, msg, kind = 'err') => redirect(`${path}${path.includes('?') ? '&' : '?'}${kind}=${encodeURIComponent(msg)}&s=${flashSig(kind, msg)}`);
 
 async function ownProject(user, id) {
   const sql = await db();
-  const [p] = await sql`select * from projects where id=${+id} and user_id=${user.id}`;
+  const [p] = await sql`select * from projects where id=${toId(id)} and user_id=${user.id}`;
   if (!p) redirect('/dashboard');
   return p;
 }
@@ -87,6 +88,7 @@ async function submitProject(user, id) {
 export async function refreshProjectHours(fd) {
   const user = await requireUser();
   const p = await ownProject(user, fd.get('id'));
+  if (p.hackatime_checked_at && Date.now() - new Date(p.hackatime_checked_at) < 30000) back(`/projects/${p.id}`, 'Hours were just updated. Wait a moment before trying again.');
   try { await refreshHours(user, p); } catch (e) { back(`/projects/${p.id}`, e.message); }
   back(`/projects/${p.id}`, 'Hours updated.', 'ok');
 }
@@ -110,7 +112,7 @@ export async function deleteProject(fd) {
 export async function buyItem(fd) {
   const user = await requireUser();
   const sql = await db();
-  const itemId = +fd.get('item');
+  const itemId = toId(fd.get('item'));
   const address = s(fd.get('address'), 600);
   const notes = s(fd.get('notes'), 600);
   let err = null;
@@ -141,10 +143,13 @@ export async function buyItem(fd) {
 export async function reviewProject(fd) {
   const admin = await requireAdmin();
   const sql = await db();
-  const id = +fd.get('id');
+  const id = toId(fd.get('id'));
+  const [target] = await sql`select user_id from projects where id=${id}`;
+  if (!target) back('/admin', 'That project does not exist.');
+  if (target.user_id === admin.id) back(`/admin/projects/${id}`, 'You cannot review your own project. Ask another reviewer.');
   const status = ['approved', 'changes', 'rejected', 'submitted'].includes(fd.get('status')) ? fd.get('status') : 'submitted';
   const hours = Math.max(0, Math.min(500, Math.round(parseFloat(fd.get('approved_hours') || '0') * 10) / 10));
-  const downloads = Math.max(0, parseInt(fd.get('downloads') || '0', 10) || 0);
+  const downloads = Math.min(100000000, Math.max(0, parseInt(fd.get('downloads') || '0', 10) || 0));
   await sql`update projects set status=${status}, approved_hours=${status === 'approved' ? hours : null},
     downloads=${downloads}, review_notes=${s(fd.get('review_notes'), 3000)},
     reviewed_at=now(), reviewed_by=${admin.id}, updated_at=now() where id=${id}`;
@@ -154,7 +159,8 @@ export async function reviewProject(fd) {
 export async function adminRefreshHours(fd) {
   await requireAdmin();
   const sql = await db();
-  const [p] = await sql`select * from projects where id=${+fd.get('id')}`;
+  const [p] = await sql`select * from projects where id=${toId(fd.get('id'))}`;
+  if (!p) back('/admin', 'That project does not exist.');
   const [maker] = await sql`select * from users where id=${p.user_id}`;
   try { await refreshHours(maker, p); } catch (e) { back(`/admin/projects/${p.id}`, e.message); }
   back(`/admin/projects/${p.id}`, 'Hours updated.', 'ok');
@@ -163,14 +169,14 @@ export async function adminRefreshHours(fd) {
 export async function updateOrder(fd) {
   await requireAdmin();
   const status = ['pending', 'fulfilled', 'rejected'].includes(fd.get('status')) ? fd.get('status') : 'pending';
-  await q`update orders set status=${status}, admin_notes=${s(fd.get('admin_notes'), 1000)}, updated_at=now() where id=${+fd.get('id')}`;
+  await q`update orders set status=${status}, admin_notes=${s(fd.get('admin_notes'), 1000)}, updated_at=now() where id=${toId(fd.get('id'))}`;
   back('/admin/orders', 'Order updated.', 'ok');
 }
 
 export async function saveItem(fd) {
   await requireAdmin();
   const sql = await db();
-  const num = (k, d = 0) => { const v = parseInt(fd.get(k), 10); return Number.isFinite(v) && v >= 0 ? v : d; };
+  const num = (k, d = 0) => { const v = parseInt(fd.get(k), 10); return Number.isFinite(v) && v >= 0 ? Math.min(v, 100000000) : d; };
   const row = {
     name: s(fd.get('name'), 120) || 'Untitled item',
     description: s(fd.get('description'), 1000),
@@ -183,7 +189,7 @@ export async function saveItem(fd) {
     sort: num('sort'),
     image_url: (() => { const v = s(fd.get('image_url'), 500); return /^\/[\w\-./]+$/.test(v) && !v.includes('..') ? v : url(v); })(),
   };
-  const id = +fd.get('id');
+  const id = toId(fd.get('id'));
   if (id) await sql`update items set ${sql(row)} where id=${id}`;
   else await sql`insert into items ${sql(row)}`;
   back('/admin/items', 'Item saved.', 'ok');
@@ -201,7 +207,9 @@ export async function disconnectHackatime() {
 }
 
 export async function setAdmin(fd) {
-  await requireAdmin();
-  await q`update users set is_admin=${fd.get('on') === '1'} where id=${+fd.get('id')}`;
+  const me = await requireAdmin();
+  const id = toId(fd.get('id'));
+  if (id === me.id && fd.get('on') !== '1') back('/admin/users', 'You cannot remove yourself as admin.');
+  await q`update users set is_admin=${fd.get('on') === '1'} where id=${id}`;
   back('/admin/users', 'Saved.', 'ok');
 }

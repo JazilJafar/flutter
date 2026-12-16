@@ -22,8 +22,8 @@ export default async function Admin({ searchParams }) {
       <div className="filters">{['submitted', 'changes', 'approved', 'rejected', 'draft'].map((s) => (
         <a key={s} href={`/admin?show=${s}`} className={s === filter ? 'on' : ''}>{{ submitted: 'Waiting', changes: 'Needs changes', approved: 'Approved', rejected: 'Not approved', draft: 'Drafts' }[s]} ({counts[s] || 0})</a>
       ))}</div>
-      {rows.length === 0 ? <p className="empty muted" style={{ borderTop: '2px solid var(--ink)' }}>Nothing here.</p> : (
-        <ul className="rows" style={{ borderTop: '2px solid var(--ink)' }}>{rows.map((p) => (
+      {rows.length === 0 ? <p className="empty muted">Nothing here.</p> : (
+        <ul className="rows">{rows.map((p) => (
           <li key={p.id}><a className="rowl" href={`/admin/projects/${p.id}`}>
             <span className="rname">{p.name || 'Untitled'}</span>
             <span className="status" style={{ color: 'var(--ink)' }}>{hours(p.hackatime_seconds) ?? 0} h</span>

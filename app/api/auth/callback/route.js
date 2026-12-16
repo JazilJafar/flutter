@@ -8,7 +8,7 @@ export async function GET(req) {
   const url = new URL(req.url);
   const code = url.searchParams.get('code');
   const state = url.searchParams.get('state');
-  if (url.searchParams.get('error')) return fail(url.searchParams.get('error_description') || url.searchParams.get('error'));
+  if (url.searchParams.get('error')) return fail('you cancelled, or Hack Club Auth said no.');
   if (!code || !state || state !== req.cookies.get('hs_state')?.value) return fail('the login link expired.');
 
   const tok = await fetch(`${HCA}/oauth/token`, {
@@ -25,6 +25,7 @@ export async function GET(req) {
   });
   if (!tok.ok) return fail(`Hack Club Auth rejected the code (${tok.status}).`);
   const { access_token } = await tok.json();
+  if (!access_token) return fail('Hack Club Auth sent no token.');
 
   const ui = await fetch(`${HCA}/oauth/userinfo`, { headers: { Authorization: `Bearer ${access_token}` }, cache: 'no-store' });
   if (!ui.ok) return fail(`could not read your profile (${ui.status}).`);
@@ -32,7 +33,7 @@ export async function GET(req) {
   if (!info.sub) return fail('no account id returned.');
 
   const user = await upsertUser(info);
-  const c = sessionCookie(user.id);
+  const c = sessionCookie(user);
   const res = NextResponse.redirect(new URL('/dashboard', appUrl(req)));
   res.cookies.set(c.name, c.value, c.options);
   res.cookies.delete('hs_state');

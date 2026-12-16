@@ -4,13 +4,13 @@ import { appUrl } from '@/lib/hca';
 import { HACKATIME, fakeHackatime } from '@/lib/hackatime';
 import { currentUser } from '@/lib/auth';
 import { q } from '@/lib/db';
+import { safePath } from '@/lib/secure';
 
 // Sends the user to Hackatime to allow Homescreen to read their projects and hours.
 export async function GET(req) {
   const user = await currentUser();
   if (!user) return NextResponse.redirect(new URL('/api/auth/login', req.url));
-  const back = new URL(req.url).searchParams.get('back') || '/dashboard';
-  const safeBack = /^\/[\w\-/?=&]*$/.test(back) ? back : '/dashboard';
+  const safeBack = safePath(new URL(req.url).searchParams.get('back'));
 
   if (!process.env.HACKATIME_CLIENT_ID) {
     if (fakeHackatime()) {

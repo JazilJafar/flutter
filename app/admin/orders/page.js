@@ -20,8 +20,8 @@ export default async function Orders({ searchParams }) {
     <main className="page"><div className="wrap">
       <div className="filters">{[['pending', 'To send'], ['fulfilled', 'Sent'], ['rejected', 'Rejected']].map(([s, l]) => <a key={s} href={`/admin/orders?show=${s}`} className={s === show ? 'on' : ''}>{l}</a>)}</div>
       <Flash sp={sp} />
-      {rows.length === 0 ? <p className="empty muted" style={{ borderTop: '2px solid var(--ink)' }}>Nothing here.</p> : (
-        <ul className="rows" style={{ borderTop: '2px solid var(--ink)' }}>{rows.map((o) => (
+      {rows.length === 0 ? <p className="empty muted">Nothing here.</p> : (
+        <ul className="rows">{rows.map((o) => (
           <li key={o.id} style={{ padding: '18px 0' }}>
             <div className="spread"><span className="rname">{o.item}</span><span className="muted">{o.price} coins, {new Date(o.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span></div>
             <p>{o.uname}, {o.email}</p>

@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { requireUser, formatAddress } from '@/lib/auth';
+import { toId } from '@/lib/secure';
 import { db, wallet } from '@/lib/db';
 import { blocker } from '@/lib/shop';
 import { buyItem } from '@/app/actions';
@@ -13,7 +14,7 @@ export default async function Item({ params, searchParams }) {
   const { id } = await params;
   const sp = await searchParams;
   const sql = await db();
-  const [it] = await sql`select * from items where id=${+id || 0} and active`;
+  const [it] = await sql`select * from items where id=${toId(id)} and active`;
   if (!it) notFound();
   const w = await wallet(user.id);
   const [{ n }] = await sql`select count(*)::int as n from orders where user_id=${user.id} and item_id=${it.id} and status<>'rejected'`;

@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { requireUser } from '@/lib/auth';
+import { toId } from '@/lib/secure';
 import { db } from '@/lib/db';
 import { hours, listProjects, isConnected, projectNames, trackingStartLabel } from '@/lib/hackatime';
 import { saveProject, saveAndSubmitProject, refreshProjectHours, unsubmitProject, deleteProject } from '@/app/actions';
@@ -21,7 +22,7 @@ export default async function Project({ params, searchParams }) {
   const { id } = await params;
   const sp = await searchParams;
   const sql = await db();
-  const [p] = await sql`select * from projects where id=${+id || 0} and user_id=${user.id}`;
+  const [p] = await sql`select * from projects where id=${toId(id)} and user_id=${user.id}`;
   if (!p) notFound();
   const edit = ['draft', 'changes'].includes(p.status);
   const connected = isConnected(user);
