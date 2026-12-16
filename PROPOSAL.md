@@ -4,17 +4,17 @@ A proposal for a new Hack Club YSWS
 
 ## Main idea
 
-Build an app in Flutter and get it on the Google Play Store. We pay the $25 Google Play developer fee, and the more people download your app, the more prizes you unlock.
+Build an app in Flutter or React Native and get it on the Google Play Store. We pay the $25 Google Play developer fee, and the more people download your app, the more prizes you unlock.
 
 Website: https://flutterysws.vercel.app
 
 ## Why this idea?
 
-Lots of teens learn to make apps, but most of those apps never leave their laptop. The $25 Play Store fee and the publishing steps stop people right at the finish line. No YSWS has helped Hack Clubbers ship a real app to the Play Store and rewarded them for getting real users. Flutter is beginner friendly, so even someone's first app can go live.
+Lots of teens learn to make apps, but most of those apps never leave their laptop. The $25 Play Store fee and the publishing steps stop people right at the finish line. No YSWS has helped Hack Clubbers ship a real app to the Play Store and rewarded them for getting real users. Flutter and React Native are both beginner friendly and build for Android and iOS from one codebase, so even someone's first app can go live.
 
 ## How it works
 
-1. **Build:** make an app in Flutter, with at least 4 hours logged in Hackatime and the code in a public GitHub repo.
+1. **Build:** make an app in Flutter or React Native, with at least 4 hours logged in Hackatime and the code in a public GitHub repo.
 2. **Test:** get 5 people to try it and give feedback.
 3. **Ship:** we send a $25 card grant for the Google Play developer fee, and the app gets published.
 
