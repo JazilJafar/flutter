@@ -2,6 +2,7 @@
 
 **Hackatime** counts how long you spend coding. Homescreen uses it to check your hours:
 
+- only coding time from **November 1, 2026** on counts
 - you need **at least 4 hours** on your app to submit it
 - every approved hour → **10 coins** for the shop
 

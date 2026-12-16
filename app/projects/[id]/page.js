@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { requireUser } from '@/lib/auth';
 import { db } from '@/lib/db';
-import { hours, listProjects, isConnected, projectNames } from '@/lib/hackatime';
+import { hours, listProjects, isConnected, projectNames, trackingStartLabel } from '@/lib/hackatime';
 import { saveProject, saveAndSubmitProject, refreshProjectHours, unsubmitProject, deleteProject } from '@/app/actions';
 import Flash from '@/components/Flash';
 
@@ -50,7 +50,7 @@ export default async function Project({ params, searchParams }) {
         <form action={refreshProjectHours} className="row" style={{ marginBottom: 20 }}>
           <input type="hidden" name="id" value={p.id} />
           <button className="btn s sm">Check Hackatime</button>
-          <span className="muted">Counts time since you joined Homescreen. Needs at least 4 hours.</span>
+          <span className="muted">Counts time since {trackingStartLabel()}. Needs at least 4 hours.</span>
         </form>
       )}
 
@@ -69,7 +69,7 @@ export default async function Project({ params, searchParams }) {
             {!edit ? <p style={{ margin: 0 }}>{p.hackatime_projects || 'None'}</p>
             : connected && !htError ? (<>
               <input type="hidden" name="ht_list" value="1" />
-              <p className="muted" style={{ margin: 0 }}>Tick the Hackatime projects you worked on for this app. Total time shown; only time since you joined Homescreen counts.</p>
+              <p className="muted" style={{ margin: 0 }}>Tick the Hackatime projects you worked on for this app. Hours shown are since {trackingStartLabel()}, the only time that counts.</p>
               {htList.length === 0 && <p style={{ margin: 0 }}>No projects in Hackatime yet. Code a bit with Hackatime running, then reload this page.</p>}
               <div className="htlist">{htList.map((x) => (
                 <label key={x.name} className="htrow">

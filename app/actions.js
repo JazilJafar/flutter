@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { db, q, wallet } from '@/lib/db';
 import { requireUser, requireAdmin } from '@/lib/auth';
-import { hackatimeSeconds, projectNames, fakeHackatime } from '@/lib/hackatime';
+import { hackatimeSeconds, projectNames, fakeHackatime, TRACKING_START } from '@/lib/hackatime';
 
 const MIN_HOURS = 4;
 const TESTERS = 5;
@@ -19,9 +19,9 @@ async function ownProject(user, id) {
   return p;
 }
 
-// Hours count from when the maker joined Homescreen.
+// Hours count from TRACKING_START (November 1, 2026 by default).
 async function refreshHours(user, p) {
-  const secs = await hackatimeSeconds(user, projectNames(p.hackatime_projects), user.created_at);
+  const secs = await hackatimeSeconds(user, projectNames(p.hackatime_projects), `${TRACKING_START}T00:00:00Z`);
   const sql = await db();
   await sql`update projects set hackatime_seconds=${secs}, hackatime_checked_at=now() where id=${p.id}`;
   return secs;
