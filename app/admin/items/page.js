@@ -14,8 +14,8 @@ function ItemForm({ it }) {
       <label>Name<input name="name" defaultValue={v.name} required /></label>
       <div className="row" style={{ alignItems: 'end' }}>
         {v.image_url && <div className="pic" style={{ width: 120, margin: 0 }}><img src={v.image_url} alt="" /></div>}
-        <label style={{ flex: 1 }}>Image<small>A link to a picture (https://…), or one of ours: /shop/stickers.svg, /shop/tshirt.svg, /shop/mystery.svg, /shop/play-grant.svg, /shop/sticker-pack.svg, /shop/domain.svg</small>
-          <input name="image_url" defaultValue={v.image_url} placeholder="https://… or /shop/….svg" /></label>
+        <label style={{ flex: 1 }}>Image<small>A link to a picture (https://…), or one of ours: /shop/stickers.webp, /shop/sticker-pack.webp, /shop/tshirt.webp, /shop/hoodie.webp, /shop/tote.webp, /shop/mystery.webp, /shop/play-grant.webp</small>
+          <input name="image_url" defaultValue={v.image_url} placeholder="https://… or /shop/….webp" /></label>
       </div>
       <label>Description<textarea name="description" defaultValue={v.description} style={{ minHeight: 60 }} /></label>
       <div className="grid2">

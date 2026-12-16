@@ -164,10 +164,9 @@ nav .links button{font:700 17px "Space Grotesk",sans-serif;background:none;borde
 .prod{display:flex;flex-direction:column;padding:14px 14px 18px}
 .prod h3,.prod p{padding:0 6px}
 .prod > p:last-child{margin-top:auto !important;padding-top:14px}
-.pic{background:var(--tint);border-radius:14px;aspect-ratio:3/2;display:grid;place-items:center;overflow:hidden;margin-bottom:14px}
-.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.pic{background:#fff;box-shadow:inset 0 0 0 1px light-dark(#e3f2fc,#2b3f7a);border-radius:14px;aspect-ratio:3/2;display:grid;place-items:center;overflow:hidden;margin-bottom:14px}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
 .pic.big{max-width:420px}
-.prod.locked .pic img{opacity:.55}
 .htlist{display:grid;gap:6px;max-height:340px;overflow:auto}
 .htrow{display:flex;align-items:center;gap:12px;font-weight:500;padding:8px 10px;border-radius:10px;background:var(--tint);cursor:pointer}
 .htrow .htname{flex:1;word-break:break-all}

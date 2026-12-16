@@ -26,7 +26,7 @@ export default async function Shop({ searchParams }) {
           const why = w ? blocker(it, w, owned[it.id] || 0) : null;
           return (
             <div className={`item prod${why ? ' locked' : ''}`} key={it.id}>
-              <div className="pic"><img src={it.image_url || '/shop/default.svg'} alt="" loading="lazy" /></div>
+              <div className="pic"><img src={it.image_url || '/shop/default.webp'} alt="" loading="lazy" /></div>
               <h3>{it.name}</h3>
               <p className="muted">{it.price === 0 ? 'Free' : `${it.price} coins`}{it.min_downloads > 0 && ` · ${it.min_downloads}+ downloads`}</p>
               <p>{it.description}</p>
