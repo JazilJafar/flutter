@@ -4,7 +4,7 @@ A proposal for a new Hack Club YSWS
 
 ## Main idea
 
-Make an app for someone's home screen: build it in Flutter or React Native and get it on the Google Play Store. We pay the $25 Google Play developer fee, and the more people download your app, the more prizes you unlock.
+Make an app. Publish it. Build it in Flutter or React Native and get it on the Google Play Store. We pay the $25 Google Play developer fee, and the more people download your app, the more prizes you unlock.
 
 Website: https://flutterysws.vercel.app
 
