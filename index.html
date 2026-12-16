@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Homescreen</title>
 <link rel="icon" href="logo-icon.png">
-<meta name="claude:search" content="Landing page for Homescreen, a Hack Club You Ship We Ship program: make an app and publish it, in Flutter or React Native and get your Google Play developer fee covered, with stickers, a t-shirt and a mystery prize at download milestones. Clean white page with a thin light-blue line-drawn butterfly logo and a few 3D line-drawn butterflies flapping around it, short steps, prize numbers that count up and a navy join section.">
+<meta name="claude:search" content="Landing page for Homescreen, a Hack Club You Ship We Ship program: make an app and publish it, in Flutter or React Native and get your Google Play developer fee covered, with stickers, a t-shirt and a mystery prize at download milestones. Clean white page with a thin light-blue line-drawn butterfly logo and a few 3D line-drawn butterflies flapping around it, short steps, prize numbers and a navy join section.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -55,7 +55,7 @@ nav .links a.cta{background:#3bb8ff;color:#14213d}
 
 .how{background:var(--tint)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,28px);margin-top:28px}
-.card{background:var(--paper);color:var(--ink);border:3px solid var(--line);border-radius:20px;padding:22px;box-shadow:6px 6px 0 var(--line)}
+.card{background:var(--paper);color:var(--ink);border:2px solid light-dark(#cfe6f7,#2b3f7a);border-radius:20px;padding:22px}
 .card h3{font-size:25px;margin-bottom:6px}
 .card p{margin:0}
 
@@ -111,9 +111,9 @@ footer a{color:#fff;text-decoration:none;border-bottom:2px solid #3bb8ff}
 <section class="prizes band" id="prizes"><div class="wrap">
  <h2 class="rv">Reach more, unlock stuff</h2>
  <div class="pz">
-  <div class="rv"><b data-n="10">10+</b>Stickers</div>
-  <div class="rv"><b data-n="50">50+</b>Hack Club t-shirt</div>
-  <div class="rv"><b data-n="500">500+</b>Mystery prize</div>
+  <div class="rv"><b>10+</b>Stickers</div>
+  <div class="rv"><b>50+</b>Hack Club t-shirt</div>
+  <div class="rv"><b>500+</b>Mystery prize</div>
  </div>
 </div></section>
 
@@ -131,8 +131,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* scroll reveal + count-up */
 if(!reduce&&'IntersectionObserver' in window){
  document.documentElement.classList.add('anim');
- const count=b=>{const n=+b.dataset.n,t0=performance.now(),d=1100;const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-(1-k)**3;b.textContent=Math.round(n*e)+'+';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
- const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');const b=e.target.querySelector('b[data-n]');if(b)count(b);io.unobserve(e.target)}},{threshold:.2});
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.2});
  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 }
 
