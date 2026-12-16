@@ -21,6 +21,7 @@ export default async function Item({ params, searchParams }) {
   return (
     <main className="page"><div className="wrap">
       <p><a href="/shop">← Shop</a></p>
+      <div className="pic big"><img src={it.image_url || '/shop/default.svg'} alt="" /></div>
       <h1>{it.name}</h1>
       <p className="lead">{it.description}</p>
       <Flash sp={sp} />

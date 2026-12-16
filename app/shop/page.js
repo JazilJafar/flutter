@@ -21,11 +21,12 @@ export default async function Shop({ searchParams }) {
       <p className="lead">Every approved hour earns 10 coins. Prizes unlock as your apps get downloads.</p>
       <Flash sp={sp} />
       {!user && <div className="note"><a href="/api/auth/login">Log in</a> to see what you can get.</div>}
-      <div className="grid2">
+      <div className="shopgrid">
         {items.map((it) => {
           const why = w ? blocker(it, w, owned[it.id] || 0) : null;
           return (
-            <div className="item" key={it.id}>
+            <div className={`item prod${why ? ' locked' : ''}`} key={it.id}>
+              <div className="pic"><img src={it.image_url || '/shop/default.svg'} alt="" loading="lazy" /></div>
               <h3>{it.name}</h3>
               <p className="muted">{it.price === 0 ? 'Free' : `${it.price} coins`}{it.min_downloads > 0 && ` · ${it.min_downloads}+ downloads`}</p>
               <p>{it.description}</p>

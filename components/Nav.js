@@ -1,8 +1,9 @@
+import { unstable_rethrow } from 'next/navigation';
 import { currentUser } from '@/lib/auth';
 
 export default async function Nav() {
   let user = null;
-  try { user = await currentUser(); } catch { /* site still renders if the database or secret is missing */ }
+  try { user = await currentUser(); } catch (e) { unstable_rethrow(e); /* otherwise the site still renders if the database or secret is missing */ }
   return (
     <nav aria-label="Main"><div className="wrap">
       <a className="logo" href="/"><img src="/logo-wordmark.png" alt="Homescreen" width="600" height="279" /></a>

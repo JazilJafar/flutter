@@ -173,6 +173,7 @@ export async function saveItem(fd) {
     needs_address: fd.get('needs_address') === 'on',
     active: fd.get('active') === 'on',
     sort: num('sort'),
+    image_url: (() => { const v = s(fd.get('image_url'), 500); return /^\/[\w\-./]+$/.test(v) && !v.includes('..') ? v : url(v); })(),
   };
   const id = +fd.get('id');
   if (id) await sql`update items set ${sql(row)} where id=${id}`;

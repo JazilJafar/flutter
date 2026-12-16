@@ -7,11 +7,16 @@ import Flash from '@/components/Flash';
 export const dynamic = 'force-dynamic';
 
 function ItemForm({ it }) {
-  const v = it || { name: '', description: '', price: 0, requires_approved: false, min_downloads: 0, per_user_limit: null, needs_address: true, active: true, sort: 0 };
+  const v = it || { name: '', description: '', price: 0, requires_approved: false, min_downloads: 0, per_user_limit: null, needs_address: true, active: true, sort: 0, image_url: '' };
   return (
     <form action={saveItem} className="item f" style={{ maxWidth: 'none' }}>
       <input type="hidden" name="id" value={it?.id || ''} />
       <label>Name<input name="name" defaultValue={v.name} required /></label>
+      <div className="row" style={{ alignItems: 'end' }}>
+        {v.image_url && <div className="pic" style={{ width: 120, margin: 0 }}><img src={v.image_url} alt="" /></div>}
+        <label style={{ flex: 1 }}>Image<small>A link to a picture (https://…), or one of ours: /shop/stickers.svg, /shop/tshirt.svg, /shop/mystery.svg, /shop/play-grant.svg, /shop/sticker-pack.svg, /shop/domain.svg</small>
+          <input name="image_url" defaultValue={v.image_url} placeholder="https://… or /shop/….svg" /></label>
+      </div>
       <label>Description<textarea name="description" defaultValue={v.description} style={{ minHeight: 60 }} /></label>
       <div className="grid2">
         <label>Price (coins)<input name="price" type="number" min="0" defaultValue={v.price} /></label>
