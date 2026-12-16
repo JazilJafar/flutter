@@ -15,7 +15,7 @@ export default async function Review({ params, searchParams }) {
   const { id } = await params;
   const sp = await searchParams;
   const sql = await db();
-  const [p] = await sql`select p.*, u.name as uname, u.email, u.slack_id, u.ysws_eligible, u.verification_status
+  const [p] = await sql`select p.*, u.name as uname, u.email, u.slack_id, u.ysws_eligible, u.verification_status, (u.hackatime_token is not null) as ht_connected
     from projects p join users u on u.id=p.user_id where p.id=${+id || 0}`;
   if (!p) notFound();
   const h = hours(p.hackatime_seconds);
@@ -31,7 +31,7 @@ export default async function Review({ params, searchParams }) {
         <tr><th>Repo</th><td><L href={p.repo_url} /></td></tr>
         <tr><th>Demo</th><td><L href={p.demo_url} /></td></tr>
         <tr><th>Play Store</th><td><L href={p.play_url} /></td></tr>
-        <tr><th>Hackatime</th><td>{p.hackatime_projects} · <b>{h ?? '–'}h</b>{p.hackatime_checked_at && <span className="muted"> (checked {new Date(p.hackatime_checked_at).toLocaleString('en-US')})</span>}
+        <tr><th>Hackatime</th><td>{p.hackatime_projects} · {p.ht_connected ? 'connected' : 'not connected (public stats)'} · <b>{h ?? '–'}h</b>{p.hackatime_checked_at && <span className="muted"> (checked {new Date(p.hackatime_checked_at).toLocaleString('en-US')})</span>}
           <form action={adminRefreshHours} style={{ display: 'inline', marginLeft: 10 }}><input type="hidden" name="id" value={p.id} /><button className="btn s sm">Refresh</button></form></td></tr>
       </tbody></table></div>
 

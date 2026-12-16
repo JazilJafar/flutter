@@ -19,8 +19,9 @@ async function ownProject(user, id) {
   return p;
 }
 
+// Hours count from when the maker joined Homescreen.
 async function refreshHours(user, p) {
-  const secs = fakeHackatime() ? 5 * 3600 + 1200 : await hackatimeSeconds(user.slack_id, projectNames(p.hackatime_projects), p.created_at);
+  const secs = await hackatimeSeconds(user, projectNames(p.hackatime_projects), user.created_at);
   const sql = await db();
   await sql`update projects set hackatime_seconds=${secs}, hackatime_checked_at=now() where id=${p.id}`;
   return secs;
@@ -47,10 +48,16 @@ export async function saveProject(fd, submit = false) {
   }
   const testers = Array.from({ length: TESTERS }, (_, i) => ({ name: s(fd.get(`t${i}_name`), 100), feedback: s(fd.get(`t${i}_feedback`), 1500) }));
   const fw = fd.get('framework') === 'react-native' ? 'react-native' : 'flutter';
+  const picked = fd.has('ht_list') ? fd.getAll('ht').map((x) => s(x, 100)).filter(Boolean) : projectNames(s(fd.get('hackatime_projects'), 300));
+  const others = await sql`select name, hackatime_projects from projects where user_id=${user.id} and id<>${p.id}`;
+  for (const o of others) {
+    const clash = picked.find((n) => projectNames(o.hackatime_projects).includes(n));
+    if (clash) back(path, `The Hackatime project "${clash}" is already used by your app "${o.name || 'Untitled'}". Each Hackatime project can only count once.`);
+  }
   await sql`update projects set
     name=${s(fd.get('name'), 80)}, description=${s(fd.get('description'), 1500)}, framework=${fw},
     repo_url=${url(fd.get('repo_url'))}, demo_url=${url(fd.get('demo_url'))}, play_url=${url(fd.get('play_url'))},
-    hackatime_projects=${s(fd.get('hackatime_projects'), 300)}, testers=${sql.json(testers)}, updated_at=now()
+    hackatime_projects=${picked.join(', ').slice(0, 300)}, testers=${sql.json(testers)}, updated_at=now()
     where id=${p.id}`;
   if (submit === true) return submitProject(user, p.id);
   back(path, 'Saved.', 'ok');
@@ -64,7 +71,7 @@ async function submitProject(user, id) {
   if (!p.name) missing.push('a name');
   if (!p.description) missing.push('a description');
   if (!p.repo_url) missing.push('a GitHub link');
-  if (!p.hackatime_projects) missing.push('your Hackatime project name');
+  if (!p.hackatime_projects) missing.push('your Hackatime project');
   const good = p.testers.filter((t) => t.name && t.feedback.length >= 10).length;
   if (good < TESTERS) missing.push(`feedback from ${TESTERS} testers (you have ${good})`);
   if (missing.length) back(path, `Before you submit, add ${missing.join(', ')}.`);
@@ -147,8 +154,9 @@ export async function reviewProject(fd) {
 export async function adminRefreshHours(fd) {
   await requireAdmin();
   const sql = await db();
-  const [p] = await sql`select p.*, u.slack_id from projects p join users u on u.id=p.user_id where p.id=${+fd.get('id')}`;
-  try { await refreshHours({ slack_id: p.slack_id }, p); } catch (e) { back(`/admin/projects/${p.id}`, e.message); }
+  const [p] = await sql`select * from projects where id=${+fd.get('id')}`;
+  const [maker] = await sql`select * from users where id=${p.user_id}`;
+  try { await refreshHours(maker, p); } catch (e) { back(`/admin/projects/${p.id}`, e.message); }
   back(`/admin/projects/${p.id}`, 'Hours updated.', 'ok');
 }
 
@@ -179,6 +187,12 @@ export async function saveItem(fd) {
   if (id) await sql`update items set ${sql(row)} where id=${id}`;
   else await sql`insert into items ${sql(row)}`;
   back('/admin/items', 'Item saved.', 'ok');
+}
+
+export async function disconnectHackatime() {
+  const user = await requireUser();
+  await q`update users set hackatime_token=null, hackatime_user_id=null where id=${user.id}`;
+  redirect('/dashboard');
 }
 
 export async function setAdmin(fd) {

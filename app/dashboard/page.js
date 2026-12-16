@@ -1,7 +1,7 @@
 import { requireUser } from '@/lib/auth';
 import { db, wallet } from '@/lib/db';
-import { hours } from '@/lib/hackatime';
-import { createProject } from '@/app/actions';
+import { hours, isConnected } from '@/lib/hackatime';
+import { createProject, disconnectHackatime } from '@/app/actions';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Dashboard · Homescreen' };
@@ -23,7 +23,11 @@ export default async function Dashboard() {
       {!user.ysws_eligible && (
         <div className="note">Your Hack Club account isn&apos;t verified yet. You can start building now, but you&apos;ll need to <a href="https://auth.hackclub.com">verify your identity</a> before you submit.</div>
       )}
-      {!user.slack_id && <div className="note">Link Slack to your Hack Club account so we can read your hours from Hackatime.</div>}
+      {isConnected(user) ? (
+        <form action={disconnectHackatime} className="row muted" style={{ marginTop: 10 }}>✓ Hackatime connected <button className="linkbtn">Disconnect</button></form>
+      ) : (
+        <div className="note spread"><span>Connect Hackatime so we can see your projects and hours.</span><a className="btn p sm" href="/api/hackatime/connect?back=/dashboard">Connect Hackatime</a></div>
+      )}
 
       <div className="stats">
         <div className="stat"><b>{w.balance}</b><span>coins</span></div>

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { requireUser } from '@/lib/auth';
 import { db } from '@/lib/db';
-import { hours, hackatimeProjects } from '@/lib/hackatime';
+import { hours, listProjects, isConnected, projectNames } from '@/lib/hackatime';
 import { saveProject, saveAndSubmitProject, refreshProjectHours, unsubmitProject, deleteProject } from '@/app/actions';
 import Flash from '@/components/Flash';
 
@@ -23,7 +23,13 @@ export default async function Project({ params, searchParams }) {
   const [p] = await sql`select * from projects where id=${+id || 0} and user_id=${user.id}`;
   if (!p) notFound();
   const edit = ['draft', 'changes'].includes(p.status);
-  const suggestions = edit ? await hackatimeProjects(user.slack_id) : [];
+  const connected = isConnected(user);
+  const chosen = projectNames(p.hackatime_projects);
+  let htList = [], htError = null;
+  if (edit && connected) {
+    try { htList = await listProjects(user); } catch (e) { htError = e.message; }
+    for (const n of chosen) if (!htList.some((x) => x.name === n)) htList.push({ name: n, total_seconds: null });
+  }
   const testers = [...p.testers, ...Array(5).fill({ name: '', feedback: '' })].slice(0, 5);
   const h = hours(p.hackatime_seconds);
 
@@ -44,7 +50,7 @@ export default async function Project({ params, searchParams }) {
         <form action={refreshProjectHours} className="row" style={{ marginBottom: 20 }}>
           <input type="hidden" name="id" value={p.id} />
           <button className="btn s sm">Check Hackatime</button>
-          <span className="muted">Counts time since you created this project. Needs at least 4 hours.</span>
+          <span className="muted">Counts time since you joined Homescreen. Needs at least 4 hours.</span>
         </form>
       )}
 
@@ -58,10 +64,29 @@ export default async function Project({ params, searchParams }) {
           </label>
           <label>GitHub repo<small>Must be public.</small><input name="repo_url" type="url" defaultValue={p.repo_url} placeholder="https://github.com/you/app" /></label>
           <label>Demo link (optional)<small>A video, APK download or web build so reviewers can try it.</small><input name="demo_url" type="url" defaultValue={p.demo_url} /></label>
-          <label>Hackatime project name(s)<small>Separate with commas.{suggestions.length > 0 && ` Yours: ${suggestions.slice(0, 8).join(', ')}`}</small>
-            <input name="hackatime_projects" defaultValue={p.hackatime_projects} list="ht" placeholder="tiny_todo" />
-            <datalist id="ht">{suggestions.map((n) => <option key={n} value={n} />)}</datalist>
-          </label>
+          <fieldset>
+            <legend>Hackatime projects</legend>
+            {!edit ? <p style={{ margin: 0 }}>{p.hackatime_projects || 'None'}</p>
+            : connected && !htError ? (<>
+              <input type="hidden" name="ht_list" value="1" />
+              <p className="muted" style={{ margin: 0 }}>Tick the Hackatime projects you worked on for this app. Total time shown; only time since you joined Homescreen counts.</p>
+              {htList.length === 0 && <p style={{ margin: 0 }}>No projects in Hackatime yet. Code a bit with Hackatime running, then reload this page.</p>}
+              <div className="htlist">{htList.map((x) => (
+                <label key={x.name} className="htrow">
+                  <input type="checkbox" name="ht" value={x.name} defaultChecked={chosen.includes(x.name)} />
+                  <span className="htname">{x.name}</span>
+                  <span className="muted">{x.total_seconds != null ? `${hours(x.total_seconds)}h` : ''}</span>
+                </label>
+              ))}</div>
+            </>) : (<>
+              {htError && <div className="note err" style={{ margin: 0 }}>{htError}</div>}
+              <p style={{ margin: 0 }}>Connect your Hackatime account and we&apos;ll list your projects here, so you can pick the ones for this app.</p>
+              <p style={{ margin: 0 }}><a className="btn p sm" href={`/api/hackatime/connect?back=/projects/${p.id}`}>Connect Hackatime</a></p>
+              <details><summary className="muted">Or type the names</summary>
+                <input name="hackatime_projects" defaultValue={p.hackatime_projects} placeholder="tiny_todo" style={{ marginTop: 8 }} aria-label="Hackatime project names, separated by commas" />
+              </details>
+            </>)}
+          </fieldset>
           <fieldset>
             <legend>5 testers</legend>
             <p className="muted" style={{ margin: 0 }}>Who tried your app, and what did they say?</p>

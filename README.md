@@ -2,7 +2,7 @@
 
 **Make an app. Publish it.** A Hack Club YSWS: build an app in Flutter or React Native, and we pay the $25 Google Play developer fee.
 
-Live: https://flutterysws.vercel.app
+Live: https://homescreenysws.vercel.app
 
 ## What's here
 
@@ -17,9 +17,10 @@ Next.js (App Router) + Postgres. Tables are created automatically on first reque
 
 ## Setup
 
-1. Create a developer app on Hack Club Auth with redirect URI `https://flutterysws.vercel.app/api/auth/callback`.
-2. In Vercel, connect a Postgres database (Neon) from the Storage tab. It sets `POSTGRES_URL`.
-3. Set the environment variables from `.env.example` in Vercel.
+1. Create a developer app on Hack Club Auth with redirect URI `https://homescreenysws.vercel.app/api/auth/callback`.
+2. Create an OAuth app on Hackatime (hackatime.hackclub.com/oauth/applications) with redirect URI `https://homescreenysws.vercel.app/api/hackatime/callback` and scopes `profile read`.
+3. In Vercel, connect a Postgres database (Neon) from the Storage tab. It sets `POSTGRES_URL`.
+4. Set the environment variables from `.env.example` in Vercel.
 
 ## Local development
 

@@ -11,7 +11,7 @@ You've built it, coded 4+ hours, and had 5 people test it. Time to submit!
    - **Built with** → Flutter
    - **GitHub repo** → the link to your repo
    - **Demo link** (optional) → a short video or the APK, so reviewers can try it
-   - **Hackatime project name** → `tiny_todo` (or whatever your folder is called)
+   - **Hackatime projects** → press **Connect Hackatime** if you haven't, then tick `tiny_todo` (or whatever your folder is called)
    - **5 testers** → their names and what they said
 4. Press **Check Hackatime** → it should show 4 or more hours.
 5. Press **Submit for review**.
