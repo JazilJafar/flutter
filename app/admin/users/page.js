@@ -2,6 +2,7 @@ import { requireAdmin } from '@/lib/auth';
 import { db, q } from '@/lib/db';
 import { setAdmin } from '@/app/actions';
 import AdminTabs from '@/components/AdminTabs';
+import PageHead from '@/components/PageHead';
 import Flash from '@/components/Flash';
 
 export const dynamic = 'force-dynamic';
@@ -13,9 +14,9 @@ export default async function Users({ searchParams }) {
     (select coalesce(sum(approved_hours),0)::float from projects p where p.user_id=u.id and p.status='approved') as hours
     from users u order by u.created_at desc limit 500`;
   return (
+    <>
+    <PageHead title="Users"><AdminTabs on="/admin/users" /></PageHead>
     <main className="page"><div className="wrap">
-      <h1>Users</h1>
-      <AdminTabs on="/admin/users" />
       <Flash sp={sp} />
       <div className="tablewrap"><table><thead><tr><th>Name</th><th>Email</th><th>Eligible</th><th>Projects</th><th>Hours</th><th>Admin</th></tr></thead><tbody>
         {rows.map((u) => (
@@ -26,5 +27,6 @@ export default async function Users({ searchParams }) {
         ))}
       </tbody></table></div>
     </div></main>
+    </>
   );
 }

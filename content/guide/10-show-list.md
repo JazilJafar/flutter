@@ -68,4 +68,4 @@ Save, press **`r`**. Add a few todos. Tap one → it gets a check and a line thr
   - `onChanged: (value) { ... }` → runs when tapped. `value ?? false` → "use `value`, but if it's empty, use `false`".
 - `TextDecoration.lineThrough` → draws a line through the text, but only when `todo.done` is true.
 
-That's a real, working todo app. 🎉
+That's a real, working todo app.

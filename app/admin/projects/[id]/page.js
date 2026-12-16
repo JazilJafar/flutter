@@ -4,6 +4,7 @@ import { db } from '@/lib/db';
 import { hours } from '@/lib/hackatime';
 import { reviewProject, adminRefreshHours } from '@/app/actions';
 import AdminTabs from '@/components/AdminTabs';
+import PageHead, { Status } from '@/components/PageHead';
 import Flash from '@/components/Flash';
 
 export const dynamic = 'force-dynamic';
@@ -20,25 +21,25 @@ export default async function Review({ params, searchParams }) {
   if (!p) notFound();
   const h = hours(p.hackatime_seconds);
   return (
+    <>
+    <PageHead title={p.name || 'Untitled'} back={['/admin', 'Review queue']} sub={p.description} right={<Status s={p.status} />}><AdminTabs on="/admin" /></PageHead>
     <main className="page"><div className="wrap">
-      <AdminTabs on="/admin" />
-      <div className="spread"><h1>{p.name || 'Untitled'}</h1><span className={`badge ${p.status}`}>{p.status}</span></div>
       <Flash sp={sp} />
       <p>{p.description}</p>
-      <div className="tablewrap"><table><tbody>
-        <tr><th>Maker</th><td>{p.uname} · {p.email} · Slack {p.slack_id || 'none'} · {p.ysws_eligible ? 'YSWS eligible' : <b>not eligible ({p.verification_status || 'unknown'})</b>}</td></tr>
+      <div className="tablewrap"><table className="facts"><tbody>
+        <tr><th>Maker</th><td>{p.uname}, {p.email}, Slack {p.slack_id || 'none'}, {p.ysws_eligible ? 'YSWS eligible' : <b>not eligible ({p.verification_status || 'unknown'})</b>}</td></tr>
         <tr><th>Framework</th><td>{p.framework}</td></tr>
         <tr><th>Repo</th><td><L href={p.repo_url} /></td></tr>
         <tr><th>Demo</th><td><L href={p.demo_url} /></td></tr>
         <tr><th>Play Store</th><td><L href={p.play_url} /></td></tr>
-        <tr><th>Hackatime</th><td>{p.hackatime_projects} · {p.ht_connected ? 'connected' : 'not connected (public stats)'} · <b>{h ?? '–'}h</b>{p.hackatime_checked_at && <span className="muted"> (checked {new Date(p.hackatime_checked_at).toLocaleString('en-US')})</span>}
+        <tr><th>Hackatime</th><td>{p.hackatime_projects}, {p.ht_connected ? 'connected' : 'not connected (public stats)'}, <b>{h ?? 0} hours</b>{p.hackatime_checked_at && <span className="muted"> (checked {new Date(p.hackatime_checked_at).toLocaleString('en-US')})</span>}
           <form action={adminRefreshHours} style={{ display: 'inline', marginLeft: 10 }}><input type="hidden" name="id" value={p.id} /><button className="btn s sm">Refresh</button></form></td></tr>
       </tbody></table></div>
 
-      <h2>Testers</h2>
-      <div className="list">{p.testers.map((t, i) => <div className="item" key={i}><b>{t.name || '—'}</b><p>{t.feedback}</p></div>)}</div>
+      <section className="sec"><div className="sechead"><h2>Testers</h2></div>
+      <ul className="rows">{p.testers.map((t, i) => <li key={i} style={{ padding: '14px 0' }}><b>{t.name || 'No name'}</b><p style={{ margin: '4px 0 0' }}>{t.feedback}</p></li>)}</ul></section>
 
-      <h2>Review</h2>
+      <section className="sec"><div className="sechead" style={{ marginBottom: 22 }}><h2>Review</h2></div>
       <form action={reviewProject} className="f">
         <input type="hidden" name="id" value={p.id} />
         <label>Decision
@@ -53,7 +54,8 @@ export default async function Review({ params, searchParams }) {
           <input name="downloads" type="number" min="0" defaultValue={p.downloads} /></label>
         <label>Notes to the maker<textarea name="review_notes" defaultValue={p.review_notes} /></label>
         <div><button className="btn p">Save review</button></div>
-      </form>
+      </form></section>
     </div></main>
+    </>
   );
 }

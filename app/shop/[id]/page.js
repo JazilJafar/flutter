@@ -4,6 +4,7 @@ import { db, wallet } from '@/lib/db';
 import { blocker } from '@/lib/shop';
 import { buyItem } from '@/app/actions';
 import Flash from '@/components/Flash';
+import PageHead from '@/components/PageHead';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,21 +20,25 @@ export default async function Item({ params, searchParams }) {
   const why = blocker(it, w, n);
 
   return (
-    <main className="page"><div className="wrap">
-      <p><a href="/shop">← Shop</a></p>
-      <div className="pic big"><img src={it.image_url || '/shop/default.webp'} alt="" /></div>
-      <h1>{it.name}</h1>
-      <p className="lead">{it.description}</p>
-      <Flash sp={sp} />
-      <p><b>{it.price === 0 ? 'Free' : `${it.price} coins`}</b> · you have {w.balance} coins</p>
-      {why ? <div className="note">{why}.</div> : (
-        <form action={buyItem} className="f">
-          <input type="hidden" name="item" value={it.id} />
-          {it.needs_address && <label>Shipping address<small>From your Hack Club account. Fix it here if it&apos;s wrong.</small><textarea name="address" defaultValue={formatAddress(user.address)} required minLength={10} /></label>}
-          <label>Anything we should know? (optional)<textarea name="notes" placeholder={it.needs_address ? 'Shirt size, etc.' : ''} /></label>
-          <div><button className="btn p">{it.price === 0 ? 'Claim it' : `Spend ${it.price} coins`}</button></div>
-        </form>
-      )}
-    </div></main>
+    <>
+      <PageHead title={it.name} back={['/shop', 'Shop']} sub={`${it.price === 0 ? 'Free' : `${it.price} coins`}. You have ${w.balance} coins.`} />
+      <main className="page"><div className="wrap">
+        <Flash sp={sp} />
+        <div className="itemgrid">
+          <div className="pic" style={{ margin: 0 }}><img src={it.image_url || '/shop/default.webp'} alt="" /></div>
+          <div>
+            <p className="lead">{it.description}</p>
+            {why ? <p className="notice" style={{ borderTop: '1px solid var(--rule)' }}>{why}.</p> : (
+              <form action={buyItem} className="f">
+                <input type="hidden" name="item" value={it.id} />
+                {it.needs_address && <label>Shipping address<small>Where should we send it?</small><textarea id="address" name="address" defaultValue={formatAddress(user.address)} required minLength={10} /></label>}
+                <label>Anything we should know? (optional)<textarea id="notes" name="notes" placeholder={it.needs_address ? 'Shirt size, and so on' : ''} /></label>
+                <div><button className="btn p">{it.price === 0 ? 'Claim it' : `Spend ${it.price} coins`}</button></div>
+              </form>
+            )}
+          </div>
+        </div>
+      </div></main>
+    </>
   );
 }

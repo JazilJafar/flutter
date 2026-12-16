@@ -20,13 +20,13 @@ export default async function Step({ params }) {
   return (
     <main className="page"><div className="wrap gwrap">
       <aside className="gside" aria-label="Guide steps">
-        <a href="/guide" className="muted">Flutter guide</a>
+        <a href="/guide" style={{ display: 'block', fontWeight: 700, color: 'var(--ink)', marginBottom: 10 }}>Flutter guide</a>
         <ol>{all.map((x, j) => (
           <li key={x.slug}><a href={`/guide/${x.slug}`} className={j === i ? 'on' : j < i ? 'past' : ''} aria-current={j === i ? 'step' : undefined}><span>{j + 1}</span>{x.title}</a></li>
         ))}</ol>
       </aside>
       <article className="gmain">
-        <p className="muted">Step {i + 1} of {all.length}</p>
+        <p className="gcount">Step {i + 1} of {all.length}</p>
         <div className="bar" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${pct}%` }} /></div>
         <h1>{s.title}</h1>
         <div className="md" dangerouslySetInnerHTML={{ __html: renderStep(s.md) }} />

@@ -2,6 +2,7 @@ import { requireAdmin } from '@/lib/auth';
 import { db, q } from '@/lib/db';
 import { saveItem } from '@/app/actions';
 import AdminTabs from '@/components/AdminTabs';
+import PageHead from '@/components/PageHead';
 import Flash from '@/components/Flash';
 
 export const dynamic = 'force-dynamic';
@@ -9,11 +10,11 @@ export const dynamic = 'force-dynamic';
 function ItemForm({ it }) {
   const v = it || { name: '', description: '', price: 0, requires_approved: false, min_downloads: 0, per_user_limit: null, needs_address: true, active: true, sort: 0, image_url: '' };
   return (
-    <form action={saveItem} className="item f" style={{ maxWidth: 'none' }}>
+    <form action={saveItem} className="f" style={{ maxWidth: 'none', padding: '26px 0', borderBottom: '1px solid var(--rule)' }}>
       <input type="hidden" name="id" value={it?.id || ''} />
       <label>Name<input name="name" defaultValue={v.name} required /></label>
       <div className="row" style={{ alignItems: 'end' }}>
-        {v.image_url && <div className="pic" style={{ width: 120, margin: 0 }}><img src={v.image_url} alt="" /></div>}
+        {v.image_url && <div className="pic" style={{ width: 150, margin: 0 }}><img src={v.image_url} alt="" /></div>}
         <label style={{ flex: 1 }}>Image<small>A link to a picture (https://…), or one of ours: /shop/stickers.webp, /shop/sticker-pack.webp, /shop/tshirt.webp, /shop/hoodie.webp, /shop/tote.webp, /shop/mystery.webp, /shop/play-grant.webp</small>
           <input name="image_url" defaultValue={v.image_url} placeholder="https://… or /shop/….webp" /></label>
       </div>
@@ -39,13 +40,15 @@ export default async function Items({ searchParams }) {
   const sp = await searchParams;
   const items = await q`select * from items order by sort, id`;
   return (
+    <>
+    <PageHead title="Shop items"><AdminTabs on="/admin/items" /></PageHead>
     <main className="page"><div className="wrap">
-      <h1>Shop items</h1>
-      <AdminTabs on="/admin/items" />
       <Flash sp={sp} />
-      <div className="list">{items.map((it) => <ItemForm key={it.id} it={it} />)}</div>
-      <h2>New item</h2>
+      <div style={{ borderTop: '2px solid var(--ink)' }}>{items.map((it) => <ItemForm key={it.id} it={it} />)}</div>
+      <section className="sec"><div className="sechead"><h2>New item</h2></div>
       <ItemForm />
+      </section>
     </div></main>
+    </>
   );
 }

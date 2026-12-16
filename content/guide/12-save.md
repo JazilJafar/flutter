@@ -96,4 +96,4 @@ There are three places where the list changes. Add `_save();` to each:
 
 ## Try it
 
-Run `flutter run` again (new packages need a full start, not just `r`). Add some todos, check one, then **fully close the app** and open it again. → They're all still there. 🎉
+Run `flutter run` again (new packages need a full start, not just `r`). Add some todos, check one, then **fully close the app** and open it again. → They're all still there.

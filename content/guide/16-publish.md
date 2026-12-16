@@ -28,7 +28,7 @@ Open `android/app/src/main/AndroidManifest.xml` and change `android:label="tiny_
 
 Google needs proof that updates come from you. You make a secret **upload key** once and use it forever. Follow Flutter's guide: [docs.flutter.dev/deployment/android](https://docs.flutter.dev/deployment/android) (the "Sign the app" part).
 
-> ⚠️ **Never put your key file or its password on GitHub.** Add `key.properties` and the `.jks` file to `.gitignore`. If you lose the key, you can't update your app.
+> **Never put your key file or its password on GitHub.** Add `key.properties` and the `.jks` file to `.gitignore`. If you lose the key, you can't update your app.
 
 ## Step D: build the bundle
 
@@ -61,6 +61,6 @@ After 14 days, Play Console lets you **apply for production**. Fill in the store
 
 ## Step H: tell Homescreen
 
-Open your project on your [dashboard](/dashboard) and paste your **Play Store link**. As downloads grow, reviewers update your count and new prizes unlock in the [shop](/shop). 🦋
+Open your project on your [dashboard](/dashboard) and paste your **Play Store link**. As downloads grow, reviewers update your count and new prizes unlock in the [shop](/shop).
 
 **You made an app. You published it.** Congrats!

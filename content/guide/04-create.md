@@ -18,7 +18,7 @@ flutter run
 
 The first `flutter run` is slow (a few minutes). After that it's much faster.
 
-You should see a demo app with a **+** button that counts taps. 🎉 You just ran your first app.
+You should see a demo app with a **+** button that counts taps. You just ran your first app.
 
 ## No phone showing up?
 
