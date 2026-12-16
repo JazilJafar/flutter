@@ -1,42 +1,70 @@
 import Script from 'next/script';
+import Clock from '@/components/Clock';
+import Icon from '@/components/Icons';
+
+const APPS = [
+  ['/api/auth/login', 'Start', 'start', 'sky'],
+  ['/guide', 'Guide', 'guide', ''],
+  ['/shop', 'Shop', 'shop', ''],
+  ['https://hackclub.com/slack', 'Slack', 'chat', ''],
+];
 
 export default function Home() {
   return (
     <>
-      <header className="hero band" id="top">
+      <header className="hero" id="top">
         <canvas id="bf" aria-hidden="true"></canvas>
-        <div className="wrap"><div>
+        <div className="lock">
+          <p className="date"><Clock date /></p>
           <h1><img className="big" src="/logo-full.png" alt="Homescreen: Make an app. Publish it." width="1300" height="634" /></h1>
-          <div className="btns"><a className="btn p" href="/api/auth/login">Start building</a><a className="btn s" href="#how">How it works</a></div>
-          <br /><span className="ysws">a Hack Club YSWS</span>
-        </div></div>
+          <p className="ysws">a Hack Club YSWS for teens</p>
+          <ul className="icons">
+            {APPS.map(([href, label, icon, tone]) => (
+              <li key={label}><a className="app" href={href}><span className={`ico ${tone}`}><Icon name={icon} size={32} /></span><span className="aname">{label}</span></a></li>
+            ))}
+          </ul>
+        </div>
       </header>
 
-      <section className="how band" id="how"><div className="wrap">
-        <h2 className="rv">How it works</h2>
-        <div className="cols">
-          <div className="rv"><h3>Build</h3><p>Make an app in Flutter or React Native. Spend at least 4 hours on it.</p></div>
-          <div className="rv"><h3>Test</h3><p>Get 5 people to try it and give you feedback.</p></div>
-          <div className="rv"><h3>Ship</h3><p>We pay the $25 Google Play fee. Publish it.</p></div>
+      <section className="widgets" id="how" aria-label="About Homescreen">
+        <div className="wg wide rv">
+          <p className="wl">How it works</p>
+          <ol className="steps">
+            <li><b>Build</b><span>Make an app in Flutter or React Native. Spend at least 4 hours on it.</span></li>
+            <li><b>Test</b><span>Get 5 people to try it and give you feedback.</span></li>
+            <li><b>Ship</b><span>We pay the $25 Google Play fee. Publish it.</span></li>
+          </ol>
         </div>
-        <p className="aside rv">Never made an app? <a href="/guide">Build a todo app in Flutter with our guide.</a></p>
-      </div></section>
 
-      <section className="prizes band" id="prizes"><div className="wrap">
-        <h2 className="rv">Reach more, unlock stuff</h2>
-        <div className="pz">
-          <div className="rv"><b>10+</b>Stickers</div>
-          <div className="rv"><b>50+</b>Hack Club t-shirt</div>
-          <div className="rv"><b>500+</b>Mystery prize</div>
+        <div className="wg tall rv">
+          <p className="wl">Downloads unlock</p>
+          <ul className="unlock">
+            <li><b>10+</b><span>Stickers</span></li>
+            <li><b>50+</b><span>Hack Club t-shirt</span></li>
+            <li><b>500+</b><span>Mystery prize</span></li>
+          </ul>
         </div>
-        <p className="aside rv">Downloads on Google Play. Every approved hour also earns you 10 coins for the <a href="/shop">shop</a>.</p>
-      </div></section>
 
-      <section className="join band" id="join"><div className="wrap">
-        <h2 className="rv">Ready?</h2>
-        <p>Join the Hack Club Slack and start building.</p>
-        <div className="btns"><a className="btn p" href="/api/auth/login">Start building</a><a className="btn s" href="https://hackclub.com/slack">Join the Slack</a><a className="btn s" href="/guide">Read the guide</a></div>
-      </div></section>
+        <a className="wg sky rv" href="/shop">
+          <p className="wl">Shop</p>
+          <b className="wbig">10</b>
+          <span>coins for every approved hour</span>
+        </a>
+
+        <a className="wg navy rv" href="/guide">
+          <p className="wl">Guide</p>
+          <b className="wmid">Never made an app?</b>
+          <span>Build a todo app in Flutter, step by step.</span>
+        </a>
+
+        <div className="wg wide cta rv" id="join">
+          <div>
+            <p className="wl">Ready?</p>
+            <b className="wmid">Join the Hack Club Slack and start building.</b>
+          </div>
+          <div className="btns"><a className="btn p" href="/api/auth/login">Start building</a><a className="btn s" href="https://hackclub.com/slack">Join the Slack</a></div>
+        </div>
+      </section>
       <Script src="/home.js" strategy="afterInteractive" />
     </>
   );

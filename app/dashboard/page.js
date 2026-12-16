@@ -3,7 +3,8 @@ import { db, wallet } from '@/lib/db';
 import { hours, isConnected, trackingStartLabel } from '@/lib/hackatime';
 import OrpheusTour, { ReplayTour } from '@/components/OrpheusTour';
 import { createProject, disconnectHackatime } from '@/app/actions';
-import PageHead, { Figs, Status } from '@/components/PageHead';
+import PageHead, { Figs } from '@/components/PageHead';
+import Icon from '@/components/Icons';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Dashboard · Homescreen' };
@@ -36,24 +37,19 @@ export default async function Dashboard() {
         )}
 
         <section className="sec">
-          <div className="sechead"><h2>Your apps</h2><div className="row"><a className="btn s sm" href="/shop">Shop and orders</a><form action={createProject}><button className="btn p sm">New project</button></form></div></div>
-          {projects.length === 0 ? (
-            <p className="empty">Nothing here yet. New to making apps? Start with the <a href="/guide">todo app guide</a>, then come back and add your project.</p>
-          ) : (
-            <ul className="rows">
-              {projects.map((p) => (
-                <li key={p.id}><a className="rowl" href={`/projects/${p.id}`}>
-                  <span className="rname">{p.name || 'Untitled app'}</span>
-                  <Status s={p.status} />
-                  <span className="rmeta">
-                    {fw(p.framework)}
-                    {p.hackatime_seconds != null && `, ${hours(p.hackatime_seconds)} hours in Hackatime`}
-                    {p.status === 'approved' && `, ${Number(p.approved_hours)} approved, +${Math.round(p.approved_hours * 10)} coins`}
-                  </span>
-                </a></li>
-              ))}
-            </ul>
-          )}
+          <div className="sechead"><h2>Your apps</h2></div>
+          <ul className="appgrid">
+            {projects.map((p) => (
+              <li key={p.id}><a className="app" href={`/projects/${p.id}`}>
+                <span className={`ico ${p.status}`}>{(p.name || '?').trim().charAt(0).toUpperCase()}{p.status === 'changes' && <i className="badge">!</i>}</span>
+                <span className="aname">{p.name || 'Untitled app'}</span>
+                <span className="astat">{({ draft: 'Draft', submitted: 'In review', changes: 'Needs changes', approved: 'Approved', rejected: 'Not approved' })[p.status]}</span>
+                <span className="sr">{fw(p.framework)}{p.hackatime_seconds != null && `, ${hours(p.hackatime_seconds)} hours`}</span>
+              </a></li>
+            ))}
+            <li><form action={createProject}><button className="app"><span className="ico add"><Icon name="plus" size={30} /></span><span className="aname">New app</span><span className="astat">&nbsp;</span></button></form></li>
+          </ul>
+          {projects.length === 0 && <p className="empty">Nothing here yet. Tap New app to start one. New to making apps? Start with the <a href="/guide">todo app guide</a>.</p>}
         </section>
 
         <OrpheusTour name={first} since={trackingStartLabel()} open={!user.onboarded_at} />

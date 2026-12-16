@@ -5,7 +5,7 @@ You've built it, coded 4+ hours, and had 5 people test it. Time to submit!
 ## Do this
 
 1. Make sure your latest code is pushed to GitHub, and the repo is **public**.
-2. Go to your [dashboard](/dashboard) and press **New project**.
+2. Open [My apps](/dashboard) from the dock at the bottom and tap **New app**.
 3. Fill in:
    - **App name** and **what it does**
    - **Built with** → Flutter

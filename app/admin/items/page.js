@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 function ItemForm({ it }) {
   const v = it || { name: '', description: '', price: 0, requires_approved: false, min_downloads: 0, per_user_limit: null, needs_address: true, active: true, sort: 0, image_url: '' };
   return (
-    <form action={saveItem} className="f" style={{ maxWidth: 'none', padding: '26px 0', borderBottom: '1px solid var(--rule)' }}>
+    <form action={saveItem} className="f" style={{ maxWidth: 'none', padding: '26px 0' }}>
       <input type="hidden" name="id" value={it?.id || ''} />
       <label>Name<input name="name" defaultValue={v.name} required /></label>
       <div className="row" style={{ alignItems: 'end' }}>

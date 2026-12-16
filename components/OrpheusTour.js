@@ -13,10 +13,10 @@ export default function OrpheusTour({ name, since, open: startOpen }) {
     { t: 'First, connect Hackatime', b: <>Hackatime counts how long you code. Press <b>Connect Hackatime</b> on your dashboard. Only time since <b>{since}</b> counts, and you need at least <b>4 hours</b>.</> },
     { t: 'Build an app', b: <>Make an app in <b>Flutter</b> or <b>React Native</b>. Never made one? My <a href="/guide">step-by-step guide</a> helps you build a todo app from zero.</> },
     { t: 'Get 5 people to try it', b: <>Ask <b>5 people</b> to try your app. Friends, family, classmates: anyone counts! Write down what each of them said, and fix what they found.</> },
-    { t: 'Submit it here', b: <>Press <b>New project</b>, fill it in, tick your Hackatime projects and submit. A reviewer checks it. Every approved hour = <b>10 coins</b> for the <a href="/shop">shop</a>.</> },
+    { t: 'Submit it here', b: <>Tap <b>New app</b> on My apps, fill it in, tick your Hackatime projects and submit. A reviewer checks it. Every approved hour = <b>10 coins</b> for the <a href="/shop">shop</a>.</> },
     { t: 'Publish it', b: <>Once you&apos;re approved, claim the <b>$25 Google Play fee grant</b> in the shop and publish your app. Then add your Play Store link to your project.</> },
     { t: 'More downloads, more prizes', b: <>At <b>10+</b> downloads you get stickers, at <b>50+</b> a Hack Club t-shirt, and at <b>500+</b> a mystery prize. Share your app with everyone you know.</> },
-    { t: "That's it. Go make something!", b: <>Stuck? Ask in the <a href="https://hackclub.com/slack">Hack Club Slack</a>. People there are nice, and someone has hit the same problem before. You can watch this tour again from your dashboard.</> },
+    { t: "That's it. Go make something!", b: <>Stuck? Ask in the <a href="https://hackclub.com/slack">Hack Club Slack</a>. People there are nice, and someone has hit the same problem before. You can watch this tour again from My apps.</> },
   ];
   const last = i === steps.length - 1;
 
@@ -64,5 +64,5 @@ export default function OrpheusTour({ name, since, open: startOpen }) {
 }
 
 export function ReplayTour() {
-  return <button className="btn s sm" onClick={() => dispatchEvent(new Event('orpheus-tour'))}>Watch Homiee&apos;s tour again</button>;
+  return <button className="btn s sm" onClick={() => dispatchEvent(new Event('orpheus-tour'))}>Homiee&apos;s tour</button>;
 }

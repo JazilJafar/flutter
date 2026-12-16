@@ -18,7 +18,7 @@ export default function RootLayout({ children }) {
       <body>
         <Nav />
         {children}
-        <footer><a href="https://hackclub.com">Hack Club</a></footer>
+        <footer>A <a href="https://hackclub.com">Hack Club</a> YSWS</footer>
       </body>
     </html>
   );
