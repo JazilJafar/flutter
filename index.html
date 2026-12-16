@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flutter</title>
-<meta name="claude:search" content="Landing page for Flutter, a Hack Club You Ship We Ship program: build an app with Flutter or React Native and get your Google Play developer fee covered, with stickers, a t-shirt and a mystery prize at download milestones. Clean white page with a thin light-blue line-drawn butterfly logo, short steps, prize numbers and a navy join section.">
+<title>Homescreen</title>
+<meta name="claude:search" content="Landing page for Homescreen, a Hack Club You Ship We Ship program: make an app for someone's home screen in Flutter or React Native and get your Google Play developer fee covered, with stickers, a t-shirt and a mystery prize at download milestones. Clean white page with a big title, short steps, prize numbers and a navy join section.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid light-dark(#e3f2fc,#24346b)}
 nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px)}
 .logo{display:flex;align-items:center;gap:8px;font:700 26px "Space Grotesk",sans-serif;text-decoration:none;color:light-dark(#14213d,#fff)}
-.logo img{height:50px;width:auto;display:block}
+.logo{color:var(--ink)!important;letter-spacing:-.02em}
 nav .links{margin-left:auto;display:flex;gap:4px}
 nav .links a{text-decoration:none;font-weight:700;padding:8px 12px;border-radius:10px;color:var(--ink)}
 nav .links a.cta{background:#3bb8ff;color:#14213d}
@@ -35,7 +35,7 @@ nav .links a.cta{background:#3bb8ff;color:#14213d}
 .big{display:block;width:min(640px,100%);height:auto;margin:0 auto 34px}
 .hero .wrap{text-align:center;padding-block:clamp(20px,5vw,60px) clamp(40px,6vw,70px)}
 .hero .btns{justify-content:center}
-.hero h1{font-size:clamp(64px,11vw,136px);color:light-dark(#14213d,#fff);letter-spacing:-.04em}
+.hero h1{font-size:clamp(50px,11vw,136px);color:light-dark(#14213d,#fff);letter-spacing:-.04em}
 .tag{font:500 clamp(26px,3.2vw,36px)/1.2 "Space Grotesk",sans-serif;margin:16px 0 26px;color:light-dark(#14213d,#fff)}
 .btns{display:flex;gap:14px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:16px;border:3px solid var(--line);font:700 19px "Space Grotesk",sans-serif;text-decoration:none;box-shadow:4px 4px 0 var(--line);transition:transform .15s,box-shadow .15s}
@@ -76,14 +76,15 @@ footer a{color:#fff;text-decoration:none;border-bottom:2px solid #3bb8ff}
 </defs></svg>
 
 <nav aria-label="Main"><div class="wrap">
- <a class="logo" href="#top"><img src="logo-wordmark.png" alt="Flutter" width="600" height="279"></a>
+ <a class="logo" href="#top">Homescreen</a>
  <div class="links"><a href="#how">How it works</a><a href="#prizes">Prizes</a><a class="cta" href="#join">Join</a></div>
 </div></nav>
 
 <header class="hero band" id="top">
  <div class="wrap">
   <div>
-   <h1><img class="big" src="logo-full.png" alt="Flutter: Make an app. Get it on the Play Store." width="1300" height="643"></h1>
+   <h1>Homescreen</h1>
+   <p class="tag">Make an app for someone's home screen.</p>
    <div class="btns"><a class="btn p" href="#join">Start building</a><a class="btn s" href="#how">How it works</a></div>
    <br><span class="ysws">a Hack Club YSWS</span>
   </div>
