@@ -1,0 +1,46 @@
+import { requireAdmin } from '@/lib/auth';
+import { db, q } from '@/lib/db';
+import { saveItem } from '@/app/actions';
+import AdminTabs from '@/components/AdminTabs';
+import Flash from '@/components/Flash';
+
+export const dynamic = 'force-dynamic';
+
+function ItemForm({ it }) {
+  const v = it || { name: '', description: '', price: 0, requires_approved: false, min_downloads: 0, per_user_limit: null, needs_address: true, active: true, sort: 0 };
+  return (
+    <form action={saveItem} className="item f" style={{ maxWidth: 'none' }}>
+      <input type="hidden" name="id" value={it?.id || ''} />
+      <label>Name<input name="name" defaultValue={v.name} required /></label>
+      <label>Description<textarea name="description" defaultValue={v.description} style={{ minHeight: 60 }} /></label>
+      <div className="grid2">
+        <label>Price (coins)<input name="price" type="number" min="0" defaultValue={v.price} /></label>
+        <label>Min downloads<input name="min_downloads" type="number" min="0" defaultValue={v.min_downloads} /></label>
+        <label>Limit per person<small>Empty = no limit</small><input name="per_user_limit" type="number" min="0" defaultValue={v.per_user_limit ?? ''} /></label>
+        <label>Order<input name="sort" type="number" defaultValue={v.sort} /></label>
+      </div>
+      <div className="row">
+        <label className="row"><input type="checkbox" name="requires_approved" defaultChecked={v.requires_approved} /> Needs approved project</label>
+        <label className="row"><input type="checkbox" name="needs_address" defaultChecked={v.needs_address} /> Ships (ask address)</label>
+        <label className="row"><input type="checkbox" name="active" defaultChecked={v.active} /> Shown in shop</label>
+      </div>
+      <div><button className="btn p sm">{it ? 'Save' : 'Add item'}</button></div>
+    </form>
+  );
+}
+
+export default async function Items({ searchParams }) {
+  await requireAdmin();
+  const sp = await searchParams;
+  const items = await q`select * from items order by sort, id`;
+  return (
+    <main className="page"><div className="wrap">
+      <h1>Shop items</h1>
+      <AdminTabs on="/admin/items" />
+      <Flash sp={sp} />
+      <div className="list">{items.map((it) => <ItemForm key={it.id} it={it} />)}</div>
+      <h2>New item</h2>
+      <ItemForm />
+    </div></main>
+  );
+}
