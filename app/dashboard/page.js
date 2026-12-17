@@ -24,7 +24,7 @@ export default async function Dashboard() {
         title={`Hi${first ? `, ${first}` : ''}.`}
         right={<div className="row"><ReplayTour /><form action="/api/auth/logout" method="post"><button className="btn s sm">Log out</button></form></div>}
       >
-        <Figs items={[['coins', w.balance, true], ['approved hours', w.hours], ['approved apps', w.approved], ['top downloads', w.downloads]]} />
+        <Figs items={[['coins', w.balance, true], [w.hours === 1 ? 'approved hour' : 'approved hours', w.hours], [w.approved === 1 ? 'approved app' : 'approved apps', w.approved], ['downloads on your best app', w.downloads]]} />
       </PageHead>
       <main className="page"><div className="wrap">
         {!user.ysws_eligible && (

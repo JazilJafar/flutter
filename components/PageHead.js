@@ -10,11 +10,12 @@ export default function PageHead({ title, back, sub, right, children }) {
   );
 }
 
+// Numbers written in a line, like "25 coins   6.5 approved hours".
 export function Figs({ items }) {
   return (
-    <dl className="figs">
-      {items.map(([label, value, hot]) => <div key={label} className={hot ? 'hot' : ''}><dd>{value}</dd><dt>{label}</dt></div>)}
-    </dl>
+    <ul className="nums">
+      {items.map(([label, value, hot]) => <li key={label} className={hot ? 'hot' : ''}><b>{value}</b> {label}</li>)}
+    </ul>
   );
 }
 

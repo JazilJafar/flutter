@@ -26,45 +26,23 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="widgets" id="how" aria-label="About Homescreen">
-        <div className="wg wide rv">
-          <p className="wl">How it works</p>
-          <ol className="steps">
-            <li><b>Build</b><span>Make an app in Flutter or React Native. Spend at least 4 hours on it.</span></li>
-            <li><b>Test</b><span>Get 5 people to try it and give you feedback.</span></li>
-            <li><b>Ship</b><span>We pay the $25 Google Play fee. Publish it.</span></li>
-          </ol>
-        </div>
+      <main className="note" id="how">
+        <h2>How it works</h2>
+        <p>Make an app in Flutter or React Native and put at least 4 hours into it. Hackatime keeps track of your time.</p>
+        <p>Give it to 5 people. Let them use it and tell you what they think, then fix what bugs them.</p>
+        <p>Submit it here. Once a reviewer approves it, we pay the $25 Google Play developer fee and you publish it.</p>
+        <p className="muted">Never made an app? The <a href="/guide">guide</a> walks you through a todo app in Flutter, one step at a time.</p>
 
-        <div className="wg tall rv">
-          <p className="wl">Downloads unlock</p>
-          <ul className="unlock">
-            <li><b>10+</b><span>Stickers</span></li>
-            <li><b>50+</b><span>Hack Club t-shirt</span></li>
-            <li><b>500+</b><span>Mystery prize</span></li>
-          </ul>
-        </div>
+        <h2>Then get people to download it</h2>
+        <ul>
+          <li><b>10 downloads</b> gets you Hack Club stickers.</li>
+          <li><b>50 downloads</b> gets you a Hack Club t-shirt.</li>
+          <li><b>500 downloads</b> gets you a mystery prize.</li>
+        </ul>
+        <p>You also get 10 coins for every approved hour to spend in the <a href="/shop">shop</a>.</p>
 
-        <a className="wg sky rv" href="/shop">
-          <p className="wl">Shop</p>
-          <b className="wbig">10</b>
-          <span>coins for every approved hour</span>
-        </a>
-
-        <a className="wg navy rv" href="/guide">
-          <p className="wl">Guide</p>
-          <b className="wmid">Never made an app?</b>
-          <span>Build a todo app in Flutter, step by step.</span>
-        </a>
-
-        <div className="wg wide cta rv" id="join">
-          <div>
-            <p className="wl">Ready?</p>
-            <b className="wmid">Join the Hack Club Slack and start building.</b>
-          </div>
-          <div className="btns"><a className="btn p" href="/api/auth/login">Start building</a><a className="btn s" href="https://hackclub.com/slack">Join the Slack</a></div>
-        </div>
-      </section>
+        <p className="btns"><a className="btn p" href="/api/auth/login">Start building</a><a className="btn s" href="https://hackclub.com/slack">Ask in Slack</a></p>
+      </main>
       <Script src="/home.js" strategy="afterInteractive" />
     </>
   );

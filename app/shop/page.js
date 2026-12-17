@@ -19,7 +19,7 @@ export default async function Shop({ searchParams }) {
   return (
     <>
       <PageHead title="Shop" sub="Every approved hour earns 10 coins. The prizes unlock as your apps get downloads on Google Play.">
-        {w ? <Figs items={[['coins to spend', w.balance, true], ['top downloads', w.downloads]]} />
+        {w ? <Figs items={[['coins to spend', w.balance, true], ['downloads on your best app', w.downloads]]} />
            : <p className="sub"><a href="/api/auth/login">Log in</a> to see what you can get.</p>}
       </PageHead>
       <main className="page"><div className="wrap">
